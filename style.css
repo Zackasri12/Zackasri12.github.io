@@ -9,7 +9,23 @@ h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, #menu nav a, .huge { font-weight: 500; letter-spacing: -.03em; line-height: 1.07; }
-h1 { font-size: clamp(38px, min(4.7vw, 8.4vh), 80px); text-wrap: balance; }
+h1 { font-size: clamp(40px, min(7.4vw - 20px, 10.5vh), 84px); font-weight: 600; line-height: .98; letter-spacing: -.045em; }
+.say { display: block; white-space: nowrap; }
+.say > span { display: inline-block; }
+/* The second sentence lights up from left to right, like equipment being switched on */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  .power > span { padding: 0 .06em .14em 0; margin: 0 -.06em -.14em 0; color: transparent; background: linear-gradient(90deg, var(--ink) 44%, #fff 49%, color-mix(in srgb, var(--ink) 34%, transparent) 56%) 0 0 / 230% 100% no-repeat; -webkit-background-clip: text; background-clip: text; }
+  @media (prefers-reduced-motion: no-preference) {
+    .power > span { animation: power .6s .5s linear backwards; }
+    .power > span + span { animation-duration: .9s; animation-delay: 1.1s; }
+  }
+}
+@keyframes power { from { background-position: 100% 0; } }
+/* Tall screens have room for four big lines */
+@media (min-height: 860px) and (min-width: 901px) {
+  h1 { font-size: min(8.2vw, 11vh, 120px); line-height: .94; }
+  .say > span { display: table; }
+}
 h2 { font-size: clamp(31px, 3.3vw, 52px); max-width: 15em; text-wrap: balance; }
 h3 { font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -.015em; }
 .dim, .meta, .copy p, .text p, .rows p, .about-it p, .lines p, .cells p, dd, figcaption, .note, .jobs p, .big span, footer p { color: var(--grey); }
@@ -69,15 +85,23 @@ section { position: relative; min-height: 100vh; min-height: 100svh; padding: 10
 #top { z-index: 3; background: var(--bg); padding: 84px var(--gut) 34px; min-height: calc(100svh - 62px); }
 #top::before { content: ""; position: absolute; inset: 6px 6px 0; border-radius: 16px 16px 0 0; background: radial-gradient(60% 70% at 104% 104%, #0b0907, #0b090700), linear-gradient(90deg, #0b090780, #0b090700 46%), linear-gradient(var(--top), var(--mid) 40%, #0b0907 97%); }
 #pixels { position: absolute; inset: 6px 6px 0; width: calc(100% - 12px); height: calc(100% - 6px); }
-#top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 6vw; }
-.intro { flex: 1 1 0; max-width: 780px; }
+#top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 3vw; }
+.intro { flex: 1 1 0; max-width: 860px; }
 #top .tag, #top .lead { color: var(--ink); }
+#top .lead { max-width: 40em; text-wrap: balance; }
 #top .tag::before { background: var(--ink); }
 .lead { font-size: 18px; line-height: 1.5; margin: 20px 0 18px; max-width: 34em; }
 #top .chips li { background: #0b09073d; box-shadow: inset 0 0 0 1px #ffffff3d; }
 .counts { display: flex; gap: 8px; margin: 22px 0 18px; }
 .counts li { width: 170px; padding: 13px 16px; border-radius: 14px; background: #0b090766; box-shadow: inset 0 0 0 1px #ffffff2e; font-size: 14px; }
 .counts li:first-child { background: var(--ink); color: #14100d; }
+.counts li:first-child { width: 238px; padding: 0; }
+#pick { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; height: 100%; padding: 13px 16px; border-radius: 14px; color: inherit; text-decoration: none; }
+#pick span { grid-column: 1 / -1; }
+#pick em { align-self: center; margin-top: 10px; font-style: normal; font-weight: 500; line-height: 1.2; transition: opacity .3s, transform .3s; }
+#pick em.off { opacity: 0; transform: translateY(6px); }
+#pick:hover em { text-decoration: underline; text-underline-offset: 3px; }
+#projects article { scroll-margin-top: 84px; }
 .counts b { display: block; margin-top: 10px; font-weight: 500; font-size: 36px; line-height: 1; letter-spacing: -.03em; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 #top .intro .pill:not(.light) { background: #0b090780; box-shadow: inset 0 0 0 1px #ffffff3d; }
@@ -213,6 +237,10 @@ footer nav a:hover { color: var(--acc); }
 
 /* Upright screens: 3D above, words below. The 11/10 ratio matches `narrow` in js/main.js. */
 @media (max-aspect-ratio: 11/10), (max-width: 900px) {
+  h1 { font-size: clamp(40px, 13.6vw, 108px); line-height: .94; }
+  .say > span { display: table; }
+  .counts li:first-child { width: auto; flex: 0 1 238px; }
+  .counts li:last-child { flex: 0 1 130px; }
   header { grid-template-columns: 1fr 1fr; }
   header nav { display: none; }
   .open { display: block; }

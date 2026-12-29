@@ -2,6 +2,23 @@
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement, still = matchMedia('(prefers-reduced-motion:reduce)');
+
+  // The white card on the first screen shows the projects in random order, and opens the one it shows.
+  // It waits while someone points at it, and stays on one project with reduced motion.
+  {
+    const pick = document.getElementById('pick'), name = pick.querySelector('em'), all = [...document.querySelectorAll('#projects article')];
+    let now = null, bag = [];
+    const show = () => {
+      if (!bag.length) bag = all.filter(a => a != now);
+      now = bag.splice(Math.random() * bag.length | 0, 1)[0];
+      name.textContent = now.querySelector('h3').textContent; pick.href = '#' + now.id;
+    };
+    pick.querySelector('b').textContent = all.length; show();
+    setInterval(() => {
+      if (still.matches || document.hidden || scrollY > innerHeight || pick.matches(':hover, :focus-visible')) return;
+      name.classList.add('off'); setTimeout(() => { if (!pick.matches(':hover, :focus-visible')) show(); name.classList.remove('off'); }, 300);
+    }, 2800);
+  }
   const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 
   // The visitor's choice colours the first screen (top, mid), the accents (acc) and the cables and fan lights (cable).
