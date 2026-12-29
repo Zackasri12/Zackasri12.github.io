@@ -23,12 +23,12 @@
 
   // The visitor's choice colours the first screen (top, mid), the accents (acc) and the cables and fan lights (cable).
   const THEMES = {
+    red: { name: 'Red', acc: '#ee3d48', cable: '#e0121f', top: '#6d0d16', mid: '#8f101b' },
     orange: { name: 'Orange', acc: '#ff6a2b', cable: '#f2500f', top: '#a5633a', mid: '#d04604' },
     teal: { name: 'Teal', acc: '#2fc9c4', cable: '#14b5b1', top: '#3f7d79', mid: '#0a7672' },
-    ruby: { name: 'Ruby', acc: '#ff4d7d', cable: '#e0134f', top: '#9c4a5f', mid: '#b80f41' },
     white: { name: 'White', acc: '#ececea', cable: '#e6e6e4', top: '#77706a', mid: '#5f5751' }
   };
-  const PAGE = '#0b0907', INK = '#f7f2ed';
+  const PAGE = '#080607', INK = '#f6f3f3';
   const NIGHT = '#040405', NIGHT_INK = '#f3f4f6';
 
   // el + at: where on the page the pose is reached (0 = section top, 1 = bottom, at mid-screen).
@@ -69,16 +69,16 @@
   ];
 
   /* ---------- colour themes ---------- */
-  let theme = 'orange', onTheme = () => {};
-  try { theme = localStorage.getItem('amirul-colour') || theme; } catch {}
-  if (!THEMES[theme]) theme = 'orange';
+  let theme = 'red', onTheme = () => {};
+  try { theme = localStorage.getItem('amirul-theme') || theme; } catch {}
+  if (!THEMES[theme]) theme = 'red';
   $$('.swatches').forEach(b => {
     b.setAttribute('role', 'group'); b.setAttribute('aria-label', 'Page colour');
     b.innerHTML = Object.entries(THEMES).map(([k, t]) => `<button type="button" data-k="${k}"><i style="--c:${t.acc}"></i>${t.name}</button>`).join('');
-    b.onclick = e => { const k = e.target.closest('button')?.dataset.k; if (k) setTheme(k); };
+    b.onclick = e => { const k = e.target.closest('button')?.dataset.k; if (!k) return; setTheme(k); try { localStorage.setItem('amirul-theme', k); } catch {} };
   });
   function setTheme(k) {
-    theme = k; try { localStorage.setItem('amirul-colour', k); } catch {}
+    theme = html.dataset.theme = k;
     $$('.swatches button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k));
     for (const n of ['acc', 'top', 'mid']) html.style.setProperty('--' + n, THEMES[k][n]);
     onTheme(); if (!html.classList.contains('live')) paint(0, 1);
